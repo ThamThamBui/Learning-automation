@@ -1,6 +1,7 @@
 package tests;
 
 import com.google.gson.Gson;
+import io.qameta.allure.*;
 import jdk.jfr.Description;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
@@ -10,6 +11,15 @@ import utils.ConfigReader;
 
 import java.io.InputStreamReader;
 
+//keyword trong Agile/ Scrum
+//Epic -> 1 task lớn: Authentication, authorization, user management,...
+// 1 epic sẽ có nhieu feature (task): Authentication (login, register, forgot password,..)
+// 1 feature sẽ có nhiều story (user story): login(login email, login google,...)
+// 1 feature sẽ có nhiều testcase
+// epic > feature > story > testcase
+
+@Epic("Authentication")
+@Feature("Login")
 public class loginTest extends baseTest{
     record LoginData(String username, String password, boolean success) {
 
@@ -51,6 +61,8 @@ public class loginTest extends baseTest{
         Assert.assertEquals(driver.getCurrentUrl().contains("dashboard"),data.success());
     }
 
+    @Story("Login success")
+    @Severity(SeverityLevel.CRITICAL)//MỨC ĐỘ NGHIÊM TRỌNG
     @Test(description = "Test login success")
     public void loginSuccess() throws InterruptedException {
         //tao doi tượng loginpage
